@@ -732,6 +732,14 @@ export class RacingEngine {
   private tick = (): void => {
     if (this.disposed) return;
     const now = performance.now();
+
+    // On phones the start screen only shows a slowly orbiting car, so draw it at ~30 fps.
+    // That leaves the main thread free between frames, so menu taps (language, paint,
+    // scenery) respond right away instead of queuing behind a 60 fps render loop.
+    if (this.phase === 'menu' && this.isCoarsePointer && now - this.lastTickTime < 30) {
+      this.scheduleNextTick();
+      return;
+    }
     const rawDt = (now - this.lastTickTime) / 1000;
     this.lastTickTime = now;
     const dt = Math.min(0.05, Math.max(0.001, rawDt));
