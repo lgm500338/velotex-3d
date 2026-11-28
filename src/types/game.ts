@@ -5,10 +5,6 @@ export const LANGUAGE_ORDER: Language[] = ['ko', 'en', 'es'];
 
 export const LANGUAGE_BUTTON_LABEL: Record<Language, string> = { ko: '한국어', en: 'EN', es: 'ES' };
 
-export function nextLanguage(lang: Language): Language {
-  return LANGUAGE_ORDER[(LANGUAGE_ORDER.indexOf(lang) + 1) % LANGUAGE_ORDER.length];
-}
-
 /** Pick the Korean / English / Spanish field of a data entry (Spanish falls back to English). */
 export function localName(lang: Language, item: { nameKo: string; nameEn: string; nameEs?: string }): string {
   if (lang === 'ko') return item.nameKo;

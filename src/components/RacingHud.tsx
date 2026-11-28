@@ -5,7 +5,6 @@ import {
   Flag,
   Flame,
   Gauge,
-  Globe,
   Octagon,
   Pause,
   Play,
@@ -14,20 +13,19 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { TRANSLATIONS } from '../i18n/translations';
+import { LanguagePicker } from './LanguagePicker';
 import {
   CalloutEvent,
   GamePhase,
   HudTelemetry,
   Language,
   RaceConfig,
-  LANGUAGE_BUTTON_LABEL,
   localName,
-  nextLanguage,
 } from '../types/game';
 
 interface RacingHudProps {
   language: Language;
-  onToggleLanguage: () => void;
+  onSelectLanguage: (lang: Language) => void;
   race: RaceConfig;
   phase: GamePhase;
   hud: HudTelemetry;
@@ -52,7 +50,7 @@ function formatTimer(sec: number): string {
 
 export function RacingHud({
   language,
-  onToggleLanguage,
+  onSelectLanguage,
   race,
   phase,
   hud,
@@ -434,14 +432,7 @@ export function RacingHud({
             </button>
 
             {/* Language Switcher */}
-            <button
-              type="button"
-              onClick={onToggleLanguage}
-              className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Globe className="h-3.5 w-3.5 text-amber-400" />
-              <span>{LANGUAGE_BUTTON_LABEL[nextLanguage(language)]}</span>
-            </button>
+            <LanguagePicker language={language} onSelect={onSelectLanguage} compact />
 
             {/* Pause Button */}
             <button

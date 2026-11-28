@@ -14,7 +14,7 @@ import {
   RaceConfig,
   RaceRecord,
   SceneryMode,
-  nextLanguage,
+  LANGUAGE_ORDER,
 } from './types/game';
 
 const RECORDS_STORAGE_KEY = 'velotex_3d_records_v1';
@@ -43,6 +43,16 @@ const INITIAL_HUD: HudTelemetry = {
 };
 
 const SCENERY_STORAGE_KEY = 'velotex3d_scenery';
+const LANGUAGE_STORAGE_KEY = 'velotex3d_language';
+
+function loadLanguage(): Language {
+  try {
+    const saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return LANGUAGE_ORDER.includes(saved as Language) ? (saved as Language) : 'ko';
+  } catch {
+    return 'ko';
+  }
+}
 
 function loadScenery(): SceneryMode {
   try {
@@ -69,7 +79,7 @@ export default function App() {
   const selectedRaceRef = useRef<RaceConfig>(RACES[0]);
   const calloutTimerRef = useRef<number | null>(null);
 
-  const [language, setLanguage] = useState<Language>('ko');
+  const [language, setLanguage] = useState<Language>(() => loadLanguage());
   const [selectedRace, setSelectedRace] = useState<RaceConfig>(RACES[0]);
   const [liveryId, setLiveryId] = useState<string>(CAR_LIVERIES[0].id);
   const [autoGas, setAutoGas] = useState<boolean>(true);
@@ -143,8 +153,13 @@ export default function App() {
     };
   }, []);
 
-  const handleToggleLanguage = useCallback(() => {
-    setLanguage((prev) => nextLanguage(prev));
+  const handleSelectLanguage = useCallback((lang: Language) => {
+    setLanguage(lang);
+    try {
+      localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+    } catch {
+      /* private mode: just don't remember */
+    }
   }, []);
 
   const handleSelectRace = useCallback((race: RaceConfig) => {
@@ -242,7 +257,7 @@ export default function App() {
       {phase === 'menu' && !webglError && (
         <RaceMenu
           language={language}
-          onToggleLanguage={handleToggleLanguage}
+          onSelectLanguage={handleSelectLanguage}
           selectedRace={selectedRace}
           onSelectRace={handleSelectRace}
           liveryId={liveryId}
@@ -262,7 +277,7 @@ export default function App() {
       {(phase === 'countdown' || phase === 'racing' || phase === 'paused') && !webglError && (
         <RacingHud
           language={language}
-          onToggleLanguage={handleToggleLanguage}
+          onSelectLanguage={handleSelectLanguage}
           race={selectedRace}
           phase={phase}
           hud={hud}

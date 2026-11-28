@@ -3,7 +3,6 @@ import {
   ChevronRight,
   Flag,
   Gauge,
-  Globe,
   Mountain,
   Play,
   Sparkles,
@@ -14,11 +13,10 @@ import {
 } from 'lucide-react';
 import { CAR_LIVERIES, RACES } from '../data/races';
 import { TRANSLATIONS } from '../i18n/translations';
+import { LanguagePicker } from './LanguagePicker';
 import {
   Language,
-  LANGUAGE_BUTTON_LABEL,
   localName,
-  nextLanguage,
   RaceConfig,
   RaceRecord,
   SceneryMode,
@@ -26,7 +24,7 @@ import {
 
 interface RaceMenuProps {
   language: Language;
-  onToggleLanguage: () => void;
+  onSelectLanguage: (lang: Language) => void;
   selectedRace: RaceConfig;
   onSelectRace: (race: RaceConfig) => void;
   liveryId: string;
@@ -54,7 +52,7 @@ function formatTime(sec: number): string {
  */
 export function RaceMenu({
   language,
-  onToggleLanguage,
+  onSelectLanguage,
   selectedRace,
   onSelectRace,
   liveryId,
@@ -103,14 +101,7 @@ export function RaceMenu({
             <span className="hidden sm:inline">{muted ? t.soundOff : t.soundOn}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={onToggleLanguage}
-            className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#080d18]/80 px-2.5 py-2 text-xs font-semibold text-slate-100 hover:bg-[#11192e] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Globe className="h-4 w-4 text-amber-400" />
-            <span>{LANGUAGE_BUTTON_LABEL[nextLanguage(language)]}</span>
-          </button>
+          <LanguagePicker language={language} onSelect={onSelectLanguage} />
         </div>
       </header>
 
