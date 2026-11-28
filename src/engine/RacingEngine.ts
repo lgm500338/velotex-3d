@@ -1207,15 +1207,9 @@ export class RacingEngine {
         piv.rotation.y = steerVis;
       }
 
-      // Toggle Nitro flame cones
-      const showFlame = r.isPlayer && (this.isNitroActive || this.boostPadTimer > 0);
-      for (const f of r.rig.nitroFlames) {
-        f.visible = showFlame;
-        if (showFlame) {
-          const flicker = 0.85 + Math.random() * 0.55;
-          f.scale.set(1, 1, flicker);
-        }
-      }
+      // The blue cartoon nitro flame cones stay hidden: they looked out of place next to the
+      // realistic cars and photo backgrounds. Boost still shows through FOV, speed lines and sound.
+      for (const f of r.rig.nitroFlames) f.visible = false;
     }
 
     // Keep shadow key light tracking player car cleanly

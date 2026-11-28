@@ -14,6 +14,7 @@ import {
   RaceConfig,
   RaceRecord,
   SceneryMode,
+  nextLanguage,
 } from './types/game';
 
 const RECORDS_STORAGE_KEY = 'velotex_3d_records_v1';
@@ -143,7 +144,7 @@ export default function App() {
   }, []);
 
   const handleToggleLanguage = useCallback(() => {
-    setLanguage((prev) => (prev === 'ko' ? 'en' : 'ko'));
+    setLanguage((prev) => nextLanguage(prev));
   }, []);
 
   const handleSelectRace = useCallback((race: RaceConfig) => {

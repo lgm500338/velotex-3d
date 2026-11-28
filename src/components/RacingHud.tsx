@@ -20,6 +20,9 @@ import {
   HudTelemetry,
   Language,
   RaceConfig,
+  LANGUAGE_BUTTON_LABEL,
+  localName,
+  nextLanguage,
 } from '../types/game';
 
 interface RacingHudProps {
@@ -168,7 +171,7 @@ export function RacingHud({
               {t.raceLabel(race.id)}
             </span>
             <span className="hidden sm:inline text-xs font-medium text-slate-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] whitespace-nowrap">
-              · {language === 'ko' ? race.nameKo : race.nameEn}
+              · {localName(language, race)}
             </span>
           </div>
 
@@ -437,7 +440,7 @@ export function RacingHud({
               className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-[11px] sm:text-xs font-semibold text-slate-200 hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Globe className="h-3.5 w-3.5 text-amber-400" />
-              <span>{language === 'ko' ? 'EN' : 'KO'}</span>
+              <span>{LANGUAGE_BUTTON_LABEL[nextLanguage(language)]}</span>
             </button>
 
             {/* Pause Button */}
@@ -458,7 +461,7 @@ export function RacingHud({
         <div className="pointer-events-auto fixed inset-0 z-30 flex items-center justify-center bg-black/65 p-4">
           <div className="w-full max-w-sm rounded-2xl border border-white/15 bg-[#080d18] p-6 shadow-2xl">
             <div className="text-xs font-semibold text-sky-400">
-              {t.raceLabel(race.id)} · {language === 'ko' ? race.nameKo : race.nameEn}
+              {t.raceLabel(race.id)} · {localName(language, race)}
             </div>
             <h2 className="mt-1 font-display text-2xl font-extrabold text-white">
               {t.paused}
