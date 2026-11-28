@@ -4,7 +4,9 @@ import {
   Flag,
   Gauge,
   Globe,
+  Mountain,
   Play,
+  Sparkles,
   SlidersHorizontal,
   Volume2,
   VolumeX,
@@ -12,7 +14,15 @@ import {
 } from 'lucide-react';
 import { CAR_LIVERIES, RACES } from '../data/races';
 import { TRANSLATIONS } from '../i18n/translations';
-import { Language, RaceConfig, RaceRecord } from '../types/game';
+import {
+  Language,
+  LANGUAGE_BUTTON_LABEL,
+  localName,
+  nextLanguage,
+  RaceConfig,
+  RaceRecord,
+  SceneryMode,
+} from '../types/game';
 
 interface RaceMenuProps {
   language: Language;
@@ -23,6 +33,8 @@ interface RaceMenuProps {
   onSelectLivery: (id: string) => void;
   autoGas: boolean;
   onToggleAutoGas: () => void;
+  scenery: SceneryMode;
+  onSelectScenery: (mode: SceneryMode) => void;
   muted: boolean;
   onToggleMuted: () => void;
   records: Record<number, RaceRecord>;
@@ -49,6 +61,8 @@ export function RaceMenu({
   onSelectLivery,
   autoGas,
   onToggleAutoGas,
+  scenery,
+  onSelectScenery,
   muted,
   onToggleMuted,
   records,
@@ -57,7 +71,7 @@ export function RaceMenu({
   const t = TRANSLATIONS[language];
   const [settingsOpen, setSettingsOpen] = useState(false);
   const selectedRecord = records[selectedRace.id];
-  const raceName = language === 'ko' ? selectedRace.nameKo : selectedRace.nameEn;
+  const raceName = localName(language, selectedRace);
 
   return (
     <div
@@ -95,7 +109,7 @@ export function RaceMenu({
             className="flex items-center gap-1.5 rounded-lg border border-white/15 bg-[#080d18]/80 px-2.5 py-2 text-xs font-semibold text-slate-100 hover:bg-[#11192e] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Globe className="h-4 w-4 text-amber-400" />
-            <span>{language === 'ko' ? 'EN' : '한국어'}</span>
+            <span>{LANGUAGE_BUTTON_LABEL[nextLanguage(language)]}</span>
           </button>
         </div>
       </header>
@@ -144,7 +158,7 @@ export function RaceMenu({
                     </span>
                   </div>
                   <div className="mt-1 line-clamp-1 text-xs font-medium text-slate-200">
-                    {language === 'ko' ? race.nameKo : race.nameEn}
+                    {localName(language, race)}
                   </div>
                   <div className="mt-1.5 flex w-full items-center justify-between text-[11px] text-slate-400 tabular-nums">
                     <span>{(race.lengthMeters / 1000).toFixed(1)}km</span>
@@ -203,14 +217,45 @@ export function RaceMenu({
                   <button
                     key={liv.id}
                     type="button"
-                    title={language === 'ko' ? liv.nameKo : liv.nameEn}
-                    aria-label={language === 'ko' ? liv.nameKo : liv.nameEn}
+                    title={localName(language, liv)}
+                    aria-label={localName(language, liv)}
                     onClick={() => onSelectLivery(liv.id)}
                     className={`h-8 w-8 rounded-full border-2 shadow-[0_2px_10px_rgba(0,0,0,0.6)] transition-transform cursor-pointer ${
                       selected ? 'scale-115 border-white' : 'border-white/30 hover:scale-105'
                     }`}
                     style={{ backgroundColor: liv.cssColor }}
                   />
+                );
+              })}
+            </div>
+
+            {/* Scenery: original tunnel tracks vs. real-photo backgrounds */}
+            <div
+              role="radiogroup"
+              aria-label={t.sceneryLabel}
+              className="mx-auto flex w-full max-w-xs items-center gap-1 rounded-xl border border-white/12 bg-[#070b14]/80 p-1 backdrop-blur-sm"
+            >
+              {(
+                [
+                  ['tunnel', t.sceneryTunnel, Sparkles],
+                  ['nature', t.sceneryNature, Mountain],
+                ] as const
+              ).map(([mode, label, Icon]) => {
+                const on = scenery === mode;
+                return (
+                  <button
+                    key={mode}
+                    type="button"
+                    role="radio"
+                    aria-checked={on}
+                    onClick={() => onSelectScenery(mode)}
+                    className={`flex flex-1 items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
+                      on ? 'bg-sky-500 text-slate-950' : 'text-slate-300 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                    <span>{label}</span>
+                  </button>
                 );
               })}
             </div>

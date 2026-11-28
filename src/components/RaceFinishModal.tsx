@@ -1,7 +1,7 @@
 import { ChevronRight, Home, RotateCcw, Trophy } from 'lucide-react';
 import { RACES } from '../data/races';
 import { TRANSLATIONS } from '../i18n/translations';
-import { HudTelemetry, Language, RaceConfig } from '../types/game';
+import { HudTelemetry, Language, localName, RaceConfig } from '../types/game';
 
 interface RaceFinishModalProps {
   language: Language;
@@ -45,7 +45,7 @@ export function RaceFinishModal({
         <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
           <div>
             <div className="text-xs font-semibold text-sky-400">
-              {t.raceLabel(race.id)} · {language === 'ko' ? race.nameKo : race.nameEn}
+              {t.raceLabel(race.id)} · {localName(language, race)}
             </div>
             <h2 className="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-white">
               {t.raceComplete}
